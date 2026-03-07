@@ -6,7 +6,9 @@ public class IntStack {
     private int pointer;
 
     public IntStack(int maxSize) {
+        System.out.println("maxSize = " + maxSize);
         this.stack = new int[maxSize];
+        System.out.println("stack.length = " + stack.length);
         this.pointer = -1;
     }
 
@@ -15,7 +17,10 @@ public class IntStack {
      *
      * @param value die Zahl
      */
-    public void push(int value) {
+    public void push(int value) throws StackFullException {
+        if (pointer == stack.length - 1) {
+            throw new StackFullException("Stack is full");
+        }
         pointer++;
         stack[pointer] = value;
     }
@@ -25,7 +30,10 @@ public class IntStack {
      *
      * @return die heruntergenomme Zahl
      */
-    public int pop() {
+    public int pop() throws StackEmptyException {
+        if (pointer < 0) {
+            throw new StackEmptyException("Stack is empty");
+        }
         int actualValue = stack[pointer];
         stack[pointer] = 0;
         pointer--;
