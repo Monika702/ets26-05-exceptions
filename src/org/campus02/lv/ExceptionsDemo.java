@@ -25,6 +25,7 @@ public class ExceptionsDemo {
             callDoSomething();
         } catch (Exception exception) {
             System.out.println("bin im catch von doSomething");
+            System.out.println(exception.getMessage());
             exception.printStackTrace();
         }
 
