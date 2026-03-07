@@ -22,7 +22,7 @@ public class ExceptionsDemo {
 
 
         try {
-            doSomething();
+            callDoSomething();
         } catch (Exception exception) {
             System.out.println("bin im catch von doSomething");
             exception.printStackTrace();
@@ -30,6 +30,10 @@ public class ExceptionsDemo {
 
         System.out.println("Programm Ende");
 
+    }
+
+    public static void callDoSomething() throws Exception {
+        doSomething();
     }
 
 
